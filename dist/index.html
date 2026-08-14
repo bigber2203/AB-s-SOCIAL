@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the premium 3D digital menu of AB’s Social. Discover appetizers, pizzas, slider burgers, coolers, hot coffees, and desserts with spatial claymorphic design.">
+  <meta name="theme-color" content="#fbf8f3">
+  
+  <title>AB’s Social — Premium Immersive Digital Menu</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <script type="module" crossorigin src="/assets/index-Bn9pkW_r.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-V3x7OD4z.css">
+</head>
+<body>
+  <!-- Ambient Background Floating Shapes (Spatial 3D depth) -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="floating-bubble bubble-1"></div>
+  <div class="floating-bubble bubble-2"></div>
+  <div class="floating-bubble bubble-3"></div>
+
+  <!-- Header / Navigation Brand -->
+  <header class="header">
+    <div class="header-container">
+      <a href="#" class="brand-logo" aria-label="AB’s Social home">
+        <span class="logo-icon"><i class="fa-solid fa-comments"></i></span>
+        <span class="logo-text">AB’s <span class="accent-text">Social</span></span>
+      </a>
+      <div class="header-right">
+        <span class="hours-pill" aria-label="Operating Hours">
+          <i class="fa-regular fa-clock"></i> 12:00 PM – 10:00 PM
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="badge-raised" aria-label="Welcome notice">Welcome to AB’s Social</div>
+        <h1 class="hero-title">
+          Explore Our <br>
+          <span class="gradient-text">Premium 3D</span> Menu
+        </h1>
+        <p class="hero-subtitle">
+          Indulge in a spatial culinary journey. Discover our hand-crafted pizzas, slider burgers, thick shakes, and freshly brewed coffees, meticulously styled with a playful claymorphic touch.
+        </p>
+        <div class="hero-cta-wrapper">
+          <a href="#menu-navigator" class="btn-clay btn-primary" id="btn-explore">
+            <span class="btn-text">Explore Menu</span>
+            <span class="btn-icon"><i class="fa-solid fa-arrow-down"></i></span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual-wrapper">
+        <div class="hero-3d-scene">
+          <img src="/assets/hero-3d.png" alt="Steaming coffee cup, slider burger, and pizza slice in 3D claymorphic style" class="hero-3d-image">
+          <!-- Ambient 3D items -->
+          <div class="hero-deco deco-coffee-bean-1"><i class="fa-solid fa-seedling"></i></div>
+          <div class="hero-deco deco-leaf"><i class="fa-solid fa-leaf"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Sticky Navigation Bar -->
+  <nav class="category-nav-wrapper" id="menu-navigator" aria-label="Menu category navigation">
+    <div class="category-nav-container">
+      <button class="nav-arrow left" id="nav-scroll-left" aria-label="Scroll navigation left"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="category-scroll-area" id="category-scroll-container">
+        <!-- Categories injected dynamically by JavaScript -->
+      </div>
+      <button class="nav-arrow right" id="nav-scroll-right" aria-label="Scroll navigation right"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </nav>
+
+  <!-- Main Menu Sections Grid -->
+  <main class="menu-main-content">
+    <div class="menu-sections-container" id="menu-sections-container">
+      <!-- Menu categories and cards will be rendered dynamically here -->
+      <div class="loading-state">
+        <div class="spinner-clay"></div>
+        <p>Loading our signature digital space...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Interactive Customization Drawer / Modal -->
+  <div class="drawer-overlay" id="custom-drawer-overlay" aria-hidden="true" role="dialog">
+    <div class="drawer-clay" id="custom-drawer">
+      <button class="btn-close-drawer" id="close-drawer" aria-label="Close panel"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="drawer-header">
+        <div class="drawer-visual-box">
+          <img id="drawer-item-img" src="" alt="" class="drawer-item-image">
+        </div>
+        <div class="drawer-title-desc">
+          <h3 id="drawer-item-name">Item Name</h3>
+          <p id="drawer-item-desc">Item Description</p>
+        </div>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Dynamic selector fields (sizes / flavors) injected here -->
+        <div class="customizer-options" id="customizer-options-area"></div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="drawer-price-info">
+          <span class="price-label">Estimated Price</span>
+          <span class="price-value" id="drawer-total-price">₹0</span>
+        </div>
+        <button class="btn-clay btn-primary" id="btn-close-customizer">
+          <span class="btn-text">Done</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed Premium Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <!-- 1. Brand Section -->
+      <div class="footer-brand-section" id="footer-about">
+        <div class="footer-logo">
+          <span class="logo-icon"><i class="fa-solid fa-comments"></i></span>
+          <span class="logo-text">AB’s <span class="accent-text">Social</span></span>
+        </div>
+        <p class="brand-desc">
+          A cozy social space in Guwahati to enjoy great food, good vibes, and wonderful moments together.
+        </p>
+        <!-- Subtle claymorphic icon in footer -->
+        <div class="footer-deco-icon"><i class="fa-solid fa-mug-hot"></i></div>
+      </div>
+
+      <!-- 2. Quick Links -->
+      <div class="footer-links-section">
+        <h4 class="footer-section-title">Quick Links</h4>
+        <ul class="footer-links-list">
+          <li><a href="#" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+          <li><a href="#menu-navigator" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Explore Menu</a></li>
+          <li><a href="javascript:void(0)" class="footer-link" id="footer-link-categories"><i class="fa-solid fa-chevron-right"></i> Menu Categories</a></li>
+          <li><a href="#footer-about" class="footer-link"><i class="fa-solid fa-chevron-right"></i> About</a></li>
+          <li><a href="#footer-reviews" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Reviews</a></li>
+          <li><a href="#footer-contact" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Contact / Location</a></li>
+        </ul>
+      </div>
+
+      <!-- 3. Visit Us / Location -->
+      <div class="footer-contact-section" id="footer-contact">
+        <h4 class="footer-section-title">Visit AB’s Social</h4>
+        <p class="contact-address">
+          <i class="fa-solid fa-map-location-dot"></i> 321, Md Tayabulla Rd, East, Dighalipukhuri, Guwahati, Assam 781001
+        </p>
+        <p class="contact-pluscode">
+          <i class="fa-solid fa-code"></i> Plus Code: 5QQ2+3R, Guwahati, Assam
+        </p>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=321,+Md+Tayabulla+Rd,+East,+Dighalipukhuri,+Guwahati,+Assam+781001" target="_blank" rel="noopener noreferrer" class="btn-clay btn-secondary btn-directions" aria-label="Get directions to AB's Social on Google Maps">
+          <i class="fa-solid fa-location-arrow"></i> Directions
+        </a>
+      </div>
+
+      <!-- 4. Experience Badges -->
+      <div class="footer-experience-section">
+        <h4 class="footer-section-title">The Experience</h4>
+        <div class="badges-container">
+          <span class="clay-chip chip-success"><i class="fa-solid fa-check"></i> Dine-in</span>
+          <span class="clay-chip chip-success"><i class="fa-solid fa-check"></i> Takeaway</span>
+          <span class="clay-chip chip-neutral"><i class="fa-solid fa-xmark"></i> Delivery not available</span>
+          <span class="clay-chip chip-rainbow"><i class="fa-solid fa-rainbow"></i> LGBTQ+ Friendly</span>
+        </div>
+      </div>
+
+      <!-- 5. Customer Love / Reviews -->
+      <div class="footer-reviews-section" id="footer-reviews">
+        <h4 class="footer-section-title">Customer Love</h4>
+        <div class="rating-summary">
+          <span class="stars-icon"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+          <span class="rating-score">5.0</span>
+          <span class="review-count">Based on 12 reviews</span>
+        </div>
+        <div class="testimonials-slider">
+          <div class="testimonial-card-clay">
+            <p>“Great food ❤️ Nice ambiance ❤️ Wonderful service ❤️”</p>
+          </div>
+          <div class="testimonial-card-clay">
+            <p>“Great place to hangout.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Social Share / Placeholder -->
+      <div class="footer-social-section">
+        <h4 class="footer-section-title">Connect With Us</h4>
+        <div class="social-icons-wrapper">
+          <a href="#" class="social-icon-clay" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-icon-clay" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-icon-clay" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Footer Bar -->
+    <div class="footer-bottom-bar">
+      <div class="bottom-divider"></div>
+      <div class="bottom-content">
+        <p>&copy; 2026 AB’s Social. All rights reserved.</p>
+        <p class="bottom-tagline">Designed for great food, great vibes & great conversations.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Menu Categories Button -->
+  <button class="btn-floating-menu" id="floating-menu-btn" aria-label="Open categories menu" aria-expanded="false" aria-controls="categories-panel">
+    <i class="fa-solid fa-list-ul"></i>
+  </button>
+
+  <!-- Categories Navigation Panel -->
+  <div class="categories-panel-overlay" id="categories-panel-overlay" aria-hidden="true">
+    <div class="categories-panel-clay" id="categories-panel" role="dialog" aria-modal="true" aria-labelledby="categories-panel-title">
+      <div class="categories-panel-header">
+        <h3 id="categories-panel-title">Categories</h3>
+        <button class="btn-close-panel" id="close-categories-panel" aria-label="Close panel"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="categories-panel-body" id="categories-panel-list" role="tablist">
+        <!-- Categories list items injected dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Modules -->
+</body>
+</html>
